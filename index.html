@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Audio</title>
+
+  <link rel="stylesheet" href="./styles.css">
+
+</head>
+<body>
+  <div id="loading-splash" class="full-screen">Loading</div>
+
+  <div id="loading-mask" class="full-screen"></div>
+
+  <div id="background-mask" class="full-screen"></div>
+
+  <div id="background-container1" class="background-container">
+    <div id="background1" class="background"></div>
+    <div id="background2" class="background"></div>
+    <div id="background3" class="background"></div>
+  </div>
+  <div id="background-container2" class="background-container">
+    <div id="background4" class="background"></div>
+    <div id="background5" class="background"></div>
+    <div id="background6" class="background"></div>
+  </div>
+
+  <header>
+    <hgroup>
+      <h1>Music By</h1>
+      <p>Russell Edward Propert</p>
+    </hgroup>
+  </header>
+
+  <main>
+    <section>
+      <h2><q>The Beginning</q></h2>
+
+      <!-- Audio for The Beginning -->
+      <audio id="the-beginning-audio-track" src="./audio/the_beginning.mp3" type="'audio/mpeg">
+        <p>Your browser does not support this audio format.  <a href="./audio/the_beginning.mp3">Link to "The Beginning".</a></p>
+      </audio>
+
+      <!-- Progress bar for The Beginning Audio Track -->
+      <div class="progress-bar">
+
+        <div class="play-time current-and-total-time">
+          <div id="current-play-time-for-the-beginning-audio-track" class="progress-bar-time">0:00</div>
+          <div>/</div>
+          <div id="total-play-time-for-the-beginning-audio-track" class="progress-bar-time">0:00</div>
+        </div>
+
+        <div class="timeline">
+          <div id="timeline-user-interaction-area-for-the-beginning-audio-track" class="timeline-user-interaction-area"></div>
+          <div class="timeline-frame">
+            <div id="timeline-current-time-for-the-beginning-audio-track" class="timeline-current-time">
+              <div class="timeline-point timeline-left-side-filler"></div>
+              <div class="timeline-point play-head"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="play-time remaining-time">
+          <div>-</div>
+          <div id="remaining-play-time-for-the-beginning-audio-track" class="progress-bar-time">0:00</div>
+        </div>
+
+      </div>
+
+
+      <!-- Playback controls for The Beginning -->
+      <div class="playback-controls">
+        <button id="skip-back-button-for-the-beginning-audio-track" class="skip skip-back">
+          <?xml version="1.0" encoding="utf-8"?>
+          <svg class="skip-back-icon" width="800px" height="800px" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" stroke-width="3" stroke="#000000" fill="none">
+            <polyline points="9.57 15.41 12.17 24.05 20.81 21.44" stroke-linecap="round"/>
+            <path d="M26.93,41.41V23a.09.09,0,0,0-.16-.07s-2.58,3.69-4.17,4.78" stroke-linecap="round"/>
+            <rect x="32.19" y="22.52" width="11.41" height="18.89" rx="5.7"/>
+            <path d="M12.14,23.94a21.91,21.91,0,1,1-.91,13.25" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button id="play-pause-button-for-the-beginning-audio-track" class="play-pause paused">
+          <?xml version="1.0"?><!DOCTYPE svg  PUBLIC '-//W3C//DTD SVG 1.1//EN'  'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'>
+          <svg height="512px" class="play-icon" style="enable-background:new 0 0 512 512;" version="1.1" viewBox="0 0 512 512" width="512px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <path d="M405.2,232.9L126.8,67.2c-3.4-2-6.9-3.2-10.9-3.2c-10.9,0-19.8,9-19.8,20H96v344h0.1c0,11,8.9,20,19.8,20  c4.1,0,7.5-1.4,11.2-3.4l278.1-165.5c6.6-5.5,10.8-13.8,10.8-23.1C416,246.7,411.8,238.5,405.2,232.9z"/>
+          </svg>
+          
+          <?xml version="1.0"?>
+          <svg height="32" class="pause-icon" viewBox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <style>.cls-1{fill:none;}</style>
+            </defs>
+            <title/>
+            <path d="M12,6H10A2,2,0,0,0,8,8V24a2,2,0,0,0,2,2h2a2,2,0,0,0,2-2V8a2,2,0,0,0-2-2Z"/>
+            <path d="M22,6H20a2,2,0,0,0-2,2V24a2,2,0,0,0,2,2h2a2,2,0,0,0,2-2V8a2,2,0,0,0-2-2Z"/>
+            <rect class="cls-1" data-name="&lt;Transparent Rectangle&gt;" height="32" id="_Transparent_Rectangle_" width="32"/>
+          </svg>
+        </button>
+
+        <button id="skip-forward-button-for-the-beginning-audio-track" class="skip skip-forward">
+          <?xml version="1.0" encoding="utf-8"?>
+          <svg class="skip-forward-icon" width="800px" height="800px" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" stroke-width="3" stroke="#000000" fill="none">
+            <polyline points="54.43 15.41 51.83 24.05 43.19 21.44" stroke-linecap="round"/>
+            <path d="M25,41.41V23a.09.09,0,0,0-.16-.07s-2.58,3.69-4.17,4.78" stroke-linecap="round"/>
+            <rect x="30" y="22.52" width="11.41" height="18.89" rx="5.7"/>
+            <path d="M51.86,23.94a21.91,21.91,0,1,0,.91,13.25" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+    </section>
+
+    <section>
+
+      <h2><q>Electric Bass Concerto in E Minor – 1<sup>st</sup> Movement</q></h2>
+
+      <!-- Audio for Electric Bass Concerto in E Minor – 1st Movement -->
+      <audio id="electric-bass-concerto-in-e-minor-1st-movement-audio-track" src="./audio/bass_concerto_in_e_minor-1st_movement.mp3" type="'audio/wav">
+        <p>Your browser does not support this audio format.  <a href="./audio/bass_concerto_in_e_minor-1st_movement.mp3">Link to "Electric Bass Concerto in E Minor – 1st Movement."</a></p>
+      </audio>
+
+      <!-- Progress bar for Electric Bass Concerto in E Minor – 1st Movement Audio Track -->
+      <div class="progress-bar">
+
+        <div class="play-time current-and-total-time">
+          <div id="current-play-time-for-electric-bass-concerto-in-e-minor-1st-movement-audio-track" class="progress-bar-time">0:00</div>
+          <div>/</div>
+          <div id="total-play-time-for-electric-bass-concerto-in-e-minor-1st-movement-audio-track" class="progress-bar-time">0:00</div>
+        </div>
+
+        <div class="timeline">
+          <div id="timeline-user-interaction-area-for-electric-bass-concerto-in-e-minor-1st-movement-audio-track" class="timeline-user-interaction-area"></div>
+          <div class="timeline-frame">
+            <div id="timeline-current-time-for-electric-bass-concerto-in-e-minor-1st-movement-audio-track" class="timeline-current-time">
+              <div class="timeline-point timeline-left-side-filler"></div>
+              <div class="timeline-point play-head"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="play-time remaining-time">
+          <div>-</div>
+          <div id="remaining-play-time-for-electric-bass-concerto-in-e-minor-1st-movement-audio-track" class="progress-bar-time">0:00</div>
+        </div>
+
+      </div>
+
+
+      <!-- Playback controls for Electric Bass Concerto in E Minor – 1st Movement -->
+      <div class="playback-controls">
+        <button id="skip-back-button-for-electric-bass-concerto-in-e-minor-1st-movement-audio-track" class="skip skip-back">
+          <?xml version="1.0" encoding="utf-8"?>
+          <svg class="skip-back-icon" width="800px" height="800px" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" stroke-width="3" stroke="#000000" fill="none">
+            <polyline points="9.57 15.41 12.17 24.05 20.81 21.44" stroke-linecap="round"/>
+            <path d="M26.93,41.41V23a.09.09,0,0,0-.16-.07s-2.58,3.69-4.17,4.78" stroke-linecap="round"/>
+            <rect x="32.19" y="22.52" width="11.41" height="18.89" rx="5.7"/>
+            <path d="M12.14,23.94a21.91,21.91,0,1,1-.91,13.25" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button id="play-pause-button-for-electric-bass-concerto-in-e-minor-1st-movement-audio-track" class="play-pause paused">
+          <?xml version="1.0"?><!DOCTYPE svg  PUBLIC '-//W3C//DTD SVG 1.1//EN'  'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'>
+          <svg height="512px" class="play-icon" style="enable-background:new 0 0 512 512;" version="1.1" viewBox="0 0 512 512" width="512px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <path d="M405.2,232.9L126.8,67.2c-3.4-2-6.9-3.2-10.9-3.2c-10.9,0-19.8,9-19.8,20H96v344h0.1c0,11,8.9,20,19.8,20  c4.1,0,7.5-1.4,11.2-3.4l278.1-165.5c6.6-5.5,10.8-13.8,10.8-23.1C416,246.7,411.8,238.5,405.2,232.9z"/>
+          </svg>
+          
+          <?xml version="1.0"?>
+          <svg height="32" class="pause-icon" viewBox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <style>.cls-1{fill:none;}</style>
+            </defs>
+            <title/>
+            <path d="M12,6H10A2,2,0,0,0,8,8V24a2,2,0,0,0,2,2h2a2,2,0,0,0,2-2V8a2,2,0,0,0-2-2Z"/>
+            <path d="M22,6H20a2,2,0,0,0-2,2V24a2,2,0,0,0,2,2h2a2,2,0,0,0,2-2V8a2,2,0,0,0-2-2Z"/>
+            <rect class="cls-1" data-name="&lt;Transparent Rectangle&gt;" height="32" id="_Transparent_Rectangle_" width="32"/>
+          </svg>
+        </button>
+
+        <button id="skip-forward-button-for-electric-bass-concerto-in-e-minor-1st-movement-audio-track" class="skip skip-forward">
+          <?xml version="1.0" encoding="utf-8"?>
+          <svg class="skip-forward-icon" width="800px" height="800px" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" stroke-width="3" stroke="#000000" fill="none">
+            <polyline points="54.43 15.41 51.83 24.05 43.19 21.44" stroke-linecap="round"/>
+            <path d="M25,41.41V23a.09.09,0,0,0-.16-.07s-2.58,3.69-4.17,4.78" stroke-linecap="round"/>
+            <rect x="30" y="22.52" width="11.41" height="18.89" rx="5.7"/>
+            <path d="M51.86,23.94a21.91,21.91,0,1,0,.91,13.25" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+  
+  <script type="module" src="./scripts/script.js" defer></script>
+
+  <noscript>
+    <style>
+      #loading-splash {
+        display: none;
+      }
+
+      #loading-mask {
+        display: none;
+      }
+    </style>
+  </noscript>
+</body>
+</html>
