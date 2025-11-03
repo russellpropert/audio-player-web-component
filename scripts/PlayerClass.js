@@ -204,9 +204,7 @@ class Player {
   };
 
   #addPendingSeek = (newTime) => {
-    console.log(`Test1: ${newTime}`);
     const time = this.#timeWithinDuration(newTime);
-    console.log(`Test2: ${time}`);
     this.#pendingSeeks.push({time: time, used: false});
   };
 
