@@ -1,7 +1,4 @@
 // Progress Line
-const getMouseCoordinateX = (event) => event.clientX;
-const getTouchCoordinateX = (event) => event.changedTouches[0].clientX;
-
 
 const updateProgressLine = (xCoordinate = false) => {
   let progressRatio;
@@ -67,51 +64,4 @@ const updateCurrentTimeByInterval = (intervalInSeconds) => {
 
 
 // Progress line event listeners
-timelineUserInteractionArea.addEventListener('mousedown', (event) => {
-  console.log(getMouseCoordinateX(event) - timelineUserInteractionArea.getBoundingClientRect().left)
-  event.preventDefault();
-  mouseDownOnProgressLineClickTouchArea = true;
-  updateProgressLine(getMouseCoordinateX(event));
-});
 
-timelineUserInteractionArea.addEventListener('touchstart', (event) => {
-  event.preventDefault();
-  touchStartOnProgressLineClickTouchArea = true;
-  updateProgressLine(getTouchCoordinateX(event));
-});
-
-window.addEventListener('mousemove', (event) => {
-  event.preventDefault();
-  if (mouseDownOnProgressLineClickTouchArea) updateProgressLine(getMouseCoordinateX(event));
-});
-
-window.addEventListener('touchmove', (event) => {
-  event.preventDefault();
-  if (touchStartOnProgressLineClickTouchArea) updateProgressLine(getTouchCoordinateX(event));
-});
-
-window.addEventListener('mouseup', (event) => {
-  event.preventDefault();
-  if (mouseDownOnProgressLineClickTouchArea) {
-    const progressRatio = updateProgressLine(getMouseCoordinateX(event));
-    updateCurrentTimeByProgressRatio(progressRatio);
-    mouseDownOnProgressLineClickTouchArea = false;
-  }
-});
-
-window.addEventListener('touchend', (event) => {
-  event.preventDefault();
-  if (touchStartOnProgressLineClickTouchArea) {
-    const progressRatio = updateProgressLine(getTouchCoordinateX(event));
-    updateCurrentTimeByProgressRatio(progressRatio);
-    touchStartOnProgressLineClickTouchArea = false;
-  }
-});
-
-
-audioElementForTheBeginning.addEventListener('ended', () => {
-  playPauseButton.classList.add('paused');
-  pauseIcon.style.display = 'none';
-  playIcon.style.display = 'block'
-  backgroundStop();
-});

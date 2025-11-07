@@ -6,7 +6,7 @@ class Player {
   #remainingPlayTime;
 
   #timelineCurrentTime;
-  #timelineUserInteractionArea;
+  #timelineInteractionArea;
 
   #playPauseButton;
   #playIcon;
@@ -32,7 +32,7 @@ class Player {
     this.#remainingPlayTime = document.querySelector(`#remaining-play-time-for-${audioTitle}-audio-track`);
 
     this.#timelineCurrentTime = document.querySelector(`#timeline-current-time-for-${audioTitle}-audio-track`);
-    this.#timelineUserInteractionArea = document.querySelector(`#timeline-user-interaction-area-for-${audioTitle}-audio-track`);
+    this.#timelineInteractionArea = document.querySelector(`#timeline-user-interaction-area-for-${audioTitle}-audio-track`);
 
     this.#playPauseButton = document.querySelector(`#play-pause-button-for-${audioTitle}-audio-track`);
     this.#playIcon = document.querySelector(`#play-pause-button-for-${audioTitle}-audio-track svg.play-icon`);
@@ -42,6 +42,33 @@ class Player {
     this.#skipForwardButton = document.querySelector(`#skip-forward-button-for-${audioTitle}-audio-track`);
 
     //// Event Listeners ////
+
+    // Timeline
+    this.#timelineInteractionArea.addEventListener('pointerdown', (event) => {
+      event.preventDefault();
+      this.#pointerDownOnTimeLineInteractionArea = true;
+      const time = this.#getNewTimeFromTimelinePointerPosition(event);
+      this.#updateDisplayedTimesAndTimeline(time);
+    });
+    
+    window.addEventListener('pointermove', (event) => {
+      event.preventDefault();
+      if (this.#pointerDownOnTimeLineInteractionArea) {
+        const time = this.#getNewTimeFromTimelinePointerPosition(event);
+        this.#updateDisplayedTimesAndTimeline(time);
+      };
+    });
+    
+    window.addEventListener('pointerup', (event) => {
+      event.preventDefault();
+      if (this.#pointerDownOnTimeLineInteractionArea) {
+        const time = this.#getNewTimeFromTimelinePointerPosition(event);
+        this.#updateDisplayedTimesAndTimeline(time);
+        this.#audioIsStopped() ? this.#newCurrentTime = time : this.#addPendingSeek('newTime', time);
+        this.#pointerDownOnTimeLineInteractionArea = false;
+      }
+    });
+
 
     // Control Buttons
     this.#playPauseButton.addEventListener('pointerup', () => {
@@ -55,6 +82,7 @@ class Player {
     this.#skipForwardButton.addEventListener('pointerup', () => {
       this.#addSubtractTime(10);
     });
+
 
     // Keyboard
     document.addEventListener('keydown', (event) => {
@@ -78,8 +106,7 @@ class Player {
     // currentTime due to Safari desktop audio buffering. This was not necessary for Chrome or Firefox.
     this.audioElement.addEventListener('seeked', (seekedEvent) => {
       this.audioElement.addEventListener('timeupdate', (timeupdateEvent) => {
-        console.log(seekedEvent.target.currentTime, timeupdateEvent.target.currentTime, this.#pendingSeeks);
-        setTimeout(() => this.#pendingSeeks.forEach((seek, index) => { if (seek.used) this.#pendingSeeks.splice(index, 1) }), 100);
+        this.#pendingSeeks.forEach((seek, index) => { if (seek.used) this.#pendingSeeks.splice(index, 1) });
       }, { once: true });
     });
 
@@ -161,6 +188,13 @@ class Player {
 
 
   // Time and Timeline
+  #getNewTimeFromTimelinePointerPosition = (event) => {
+    const { left, width } = this.#timelineInteractionArea.getBoundingClientRect();
+    const timelineCoordinateX = event.clientX - left;
+    const time = this.#timeWithinDuration(timelineCoordinateX * this.#duration / width);
+    return time;
+  }
+  
   #updateDisplayedTimes = (time) => {
     const seconds = Math.floor(time);
 
@@ -175,17 +209,11 @@ class Player {
     this.#timelineCurrentTime.style.width = `${timelinePercent}%`;
   }
 
-  #updateDisplayedTimesAndTimeline = (time, timelinePercent = null) => {
+  #updateDisplayedTimesAndTimeline = (time) => {
     this.#updateDisplayedTimes(time);
 
-    if (timelinePercent === null) timelinePercent = time / this.#duration * 100;
+    const timelinePercent = time / this.#duration * 100;
     this.#updateTimeline(timelinePercent);
-  };
-
-  #updateDisplayedTimesAndTimelineWhilePlaying = () => {
-    if (this.#pendingSeeks.length > 0 && !this.#pendingSeeks[0]?.used) this.#usePendingSeek();
-    if (!this.#pointerDownOnTimeLineInteractionArea) this.#updateDisplayedTimesAndTimeline(this.audioElement.currentTime);
-    if (!this.#audioIsStopped()) requestAnimationFrame(() => this.#updateDisplayedTimesAndTimelineWhilePlaying());
   };
 
   #timeWithinDuration = (time) => {
@@ -197,43 +225,51 @@ class Player {
       return time;
     }
   };
-
+  
   #updateNewCurrentTime = (newTime) => {
     this.#newCurrentTime = this.#timeWithinDuration(newTime);
     this.#updateDisplayedTimesAndTimeline(this.#newCurrentTime);
   };
-
-  #addPendingSeek = (newTime) => {
-    const time = this.#timeWithinDuration(newTime);
-    this.#pendingSeeks.push({time: time, used: false});
+  
+  #addPendingSeek = (type, time) => {
+    const newSeek = { type, time, used: false };
+    this.#pendingSeeks.push(newSeek);
   };
-
-  #chooseTimeForPendingSeek = () => {
-    if (this.#pendingSeeks.length === 0) return this.audioElement.currentTime;
-    return this.#pendingSeeks.find((seek) => !seek.used) || this.audioElement.currentTime;
-  }
   
   #addSubtractTime = (timeToAddOrSubtract) => {
-    let newTime;
     if (this.#audioIsStopped()) {
-      newTime = (this.#newCurrentTime === null ? this.audioElement.currentTime : this.#newCurrentTime) + timeToAddOrSubtract;
+      const newTime = (this.#newCurrentTime === null ? this.audioElement.currentTime : this.#newCurrentTime) + timeToAddOrSubtract;
       this.#updateNewCurrentTime(newTime);
     } else {
-      newTime = this.#chooseTimeForPendingSeek() + timeToAddOrSubtract;
-      this.#addPendingSeek(newTime);
+      this.#addPendingSeek('addSubtract', timeToAddOrSubtract);
     }
   };
-
+  
   #useNewCurrentTimeIfNotNull = () => {
     if (this.#newCurrentTime !== null) {
       this.audioElement.currentTime = this.#newCurrentTime
       this.#newCurrentTime = null;
     }
   };
-
+  
   #usePendingSeek = () => {
-    this.audioElement.currentTime = this.#pendingSeeks[0].time;
-    this.#pendingSeeks[0].used = true;
+    if (this.#pendingSeeks.length > 0 && !this.#pendingSeeks[0]?.used) {
+      switch (this.#pendingSeeks[0].type) {
+        case 'addSubtract':
+          this.audioElement.currentTime += this.#pendingSeeks[0].time;
+          break;
+        case 'newTime':
+          this.audioElement.currentTime = this.#pendingSeeks[0].time;
+          break;
+      }
+      this.#pendingSeeks[0].used = true;
+    }
+  };
+
+  #updateDisplayedTimesAndTimelineWhilePlaying = () => {
+    this.#usePendingSeek();
+    if (!this.#pointerDownOnTimeLineInteractionArea) this.#updateDisplayedTimesAndTimeline(this.audioElement.currentTime);
+    if (!this.#audioIsStopped()) requestAnimationFrame(() => this.#updateDisplayedTimesAndTimelineWhilePlaying());
   };
 }
 
