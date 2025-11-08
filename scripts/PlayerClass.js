@@ -22,6 +22,7 @@ class Player {
 
   #newCurrentTime = null;
   #pendingSeeks = [];
+  #processingSeeks = false;
 
   constructor(audioTitle) {
     this.audioTitle = audioTitle;
@@ -101,14 +102,6 @@ class Player {
     
     // Audio
     this.audioElement.addEventListener('ended', () => this.pause());
-    
-    // Pending seeks are removed after seek confirmation to prevent currentTime from reverting back to previous
-    // currentTime due to Safari desktop audio buffering. This was not necessary for Chrome or Firefox.
-    this.audioElement.addEventListener('seeked', (seekedEvent) => {
-      this.audioElement.addEventListener('timeupdate', (timeupdateEvent) => {
-        this.#pendingSeeks.forEach((seek, index) => { if (seek.used) this.#pendingSeeks.splice(index, 1) });
-      }, { once: true });
-    });
     
     const initializeTimesStartTimeTimeout = performance.now() + 5000;
     const initializeTimes = () => {
@@ -233,10 +226,51 @@ class Player {
   };
   
   #addPendingSeek = (type, time) => {
-    const newSeek = { type, time, used: false };
+    const newSeek = { type, time };
     this.#pendingSeeks.push(newSeek);
   };
+
+  #waitForNextSeek = () => {
+    return new Promise((resolve) => {
+      const timeout = setTimeout(() => {
+        this.audioElement.removeEventListener('seeked', onSeeked, { once: true });
+        this.audioElement.removeEventListener('timeupdate', onTimeUpdate, { once: true });
+        resolve();
+      }, 300);
+      
+      const onTimeUpdate = () => {
+        clearTimeout(timeout);
+        resolve();
+      }
+
+      const onSeeked = () => {
+        this.audioElement.addEventListener('timeupdate', onTimeUpdate, { once: true });
+      }
+
+      this.audioElement.addEventListener('seeked', onSeeked, { once: true });
+    }); 
+  };
   
+  #usePendingSeek = async () => {
+    if (this.#pendingSeeks.length > 0) {
+      this.#processingSeeks = true;
+      switch (this.#pendingSeeks[0].type) {
+        case 'addSubtract':
+          this.audioElement.currentTime += this.#pendingSeeks[0].time;
+          break;
+        case 'newTime':
+          this.audioElement.currentTime = this.#pendingSeeks[0].time;
+          break;
+      }
+      
+      // Pending seeks are removed after seek confirmation to prevent currentTime from reverting back to previous
+      // currentTime due to Safari desktop audio buffering. This was not necessary for Chrome or Firefox.
+      await this.#waitForNextSeek();
+      this.#pendingSeeks.shift();
+      this.#pendingSeeks.length > 0 ? this.#usePendingSeek() : this.#processingSeeks = false;
+    }
+  };
+
   #addSubtractTime = (timeToAddOrSubtract) => {
     if (this.#audioIsStopped()) {
       const newTime = (this.#newCurrentTime === null ? this.audioElement.currentTime : this.#newCurrentTime) + timeToAddOrSubtract;
@@ -253,22 +287,8 @@ class Player {
     }
   };
   
-  #usePendingSeek = () => {
-    if (this.#pendingSeeks.length > 0 && !this.#pendingSeeks[0]?.used) {
-      switch (this.#pendingSeeks[0].type) {
-        case 'addSubtract':
-          this.audioElement.currentTime += this.#pendingSeeks[0].time;
-          break;
-        case 'newTime':
-          this.audioElement.currentTime = this.#pendingSeeks[0].time;
-          break;
-      }
-      this.#pendingSeeks[0].used = true;
-    }
-  };
-
   #updateDisplayedTimesAndTimelineWhilePlaying = () => {
-    this.#usePendingSeek();
+    if (!this.#processingSeeks) this.#usePendingSeek();
     if (!this.#pointerDownOnTimeLineInteractionArea) this.#updateDisplayedTimesAndTimeline(this.audioElement.currentTime);
     if (!this.#audioIsStopped()) requestAnimationFrame(() => this.#updateDisplayedTimesAndTimelineWhilePlaying());
   };
