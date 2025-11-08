@@ -97,11 +97,11 @@ class Player {
       }
     });
 
-
-
+    
+    
     // Audio
     this.audioElement.addEventListener('ended', () => this.pause());
-
+    
     // Pending seeks are removed after seek confirmation to prevent currentTime from reverting back to previous
     // currentTime due to Safari desktop audio buffering. This was not necessary for Chrome or Firefox.
     this.audioElement.addEventListener('seeked', (seekedEvent) => {
@@ -109,7 +109,7 @@ class Player {
         this.#pendingSeeks.forEach((seek, index) => { if (seek.used) this.#pendingSeeks.splice(index, 1) });
       }, { once: true });
     });
-
+    
     const initializeTimesStartTimeTimeout = performance.now() + 5000;
     const initializeTimes = () => {
       if (initializeTimesStartTimeTimeout >= performance.now()) {
@@ -124,8 +124,9 @@ class Player {
     }
     requestAnimationFrame(initializeTimes);
   }
-
-
+  
+  
+  #test = () => console.log('test');
 
   // Play and Pause
   #play = (toggleButtonIcon = true) => {
