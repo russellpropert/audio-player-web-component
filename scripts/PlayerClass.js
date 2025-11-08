@@ -252,22 +252,29 @@ class Player {
   };
   
   #usePendingSeek = async () => {
-    if (this.#pendingSeeks.length > 0) {
-      this.#processingSeeks = true;
-      switch (this.#pendingSeeks[0].type) {
-        case 'addSubtract':
-          this.audioElement.currentTime += this.#pendingSeeks[0].time;
-          break;
-        case 'newTime':
-          this.audioElement.currentTime = this.#pendingSeeks[0].time;
-          break;
+    try {
+      while (this.#pendingSeeks.length > 0) {
+        console.log(this.#pendingSeeks);
+        this.#processingSeeks = true;
+        switch (this.#pendingSeeks[0].type) {
+          case 'addSubtract':
+            this.audioElement.currentTime += this.#pendingSeeks[0].time;
+            break;
+          case 'newTime':
+            this.audioElement.currentTime = this.#pendingSeeks[0].time;
+            break;
+        }
+        
+        // Pending seeks are removed after seek confirmation to prevent currentTime from reverting back to previous
+        // currentTime due to Safari desktop audio buffering. This was not necessary for Chrome or Firefox.
+        console.log(performance.now());
+        console.time('time');
+        await this.#waitForNextSeek();
+        console.timeEnd('time');
+        this.#pendingSeeks.shift();
       }
-      
-      // Pending seeks are removed after seek confirmation to prevent currentTime from reverting back to previous
-      // currentTime due to Safari desktop audio buffering. This was not necessary for Chrome or Firefox.
-      await this.#waitForNextSeek();
-      this.#pendingSeeks.shift();
-      this.#pendingSeeks.length > 0 ? this.#usePendingSeek() : this.#processingSeeks = false;
+    } finally {
+      this.#processingSeeks = false;
     }
   };
 
