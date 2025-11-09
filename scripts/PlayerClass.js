@@ -234,12 +234,10 @@ class Player {
       // Timeout if seeked event does not fire.
       const timeout = setTimeout(() => {
         this.audioElement.removeEventListener('seeked', onSeeked, { once: true });
-        console.timeEnd('seeked');
         resolve();
       }, 300);
 
       const onSeeked = () => {
-        console.timeEnd('seeked');
         clearTimeout(timeout);
         resolve();
       }
@@ -273,8 +271,6 @@ class Player {
         
         // Pending seeks are removed after seek confirmation to prevent currentTime from reverting back to previous
         // currentTime due to Safari desktop audio buffering. This was not necessary for Chrome or Firefox.
-        console.time('seeked');
-        //console.time('timeupdate');
         await this.#waitForNextSeek();
       }
     } catch (error) {
