@@ -253,6 +253,7 @@ class Player {
       while (this.#pendingSeeks.length > 0) {
         this.#processingSeeks = true;
         const currentSeek = this.#pendingSeeks.shift();
+        if (!Number.isFinite(currentSeek.time)) continue;
         switch (currentSeek.type) {
           case 'addSubtract':
             this.audioElement.currentTime += currentSeek.time;
@@ -268,6 +269,8 @@ class Player {
         //console.time('timeupdate');
         await this.#waitForNextSeek();
       }
+    } catch (error) {
+      console.error(`There was a problem processing pending seeks:\n ${error}`);
     } finally {
       this.#processingSeeks = false;
     }
