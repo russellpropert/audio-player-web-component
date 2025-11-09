@@ -119,7 +119,6 @@ class Player {
   }
   
   
-  #test = () => console.log('test');
 
   // Play and Pause
   #play = (toggleButtonIcon = true) => {
@@ -232,19 +231,17 @@ class Player {
 
   #waitForNextSeek = () => {
     return new Promise((resolve) => {
+      // Timeout if seeked event does not fire.
       const timeout = setTimeout(() => {
         this.audioElement.removeEventListener('seeked', onSeeked, { once: true });
-        this.audioElement.removeEventListener('timeupdate', onTimeUpdate, { once: true });
+        console.timeEnd('seeked');
         resolve();
       }, 300);
-      
-      const onTimeUpdate = () => {
-        clearTimeout(timeout);
-        resolve();
-      }
 
       const onSeeked = () => {
-        this.audioElement.addEventListener('timeupdate', onTimeUpdate, { once: true });
+        console.timeEnd('seeked');
+        clearTimeout(timeout);
+        resolve();
       }
 
       this.audioElement.addEventListener('seeked', onSeeked, { once: true });
@@ -254,24 +251,22 @@ class Player {
   #usePendingSeek = async () => {
     try {
       while (this.#pendingSeeks.length > 0) {
-        console.log(this.#pendingSeeks);
         this.#processingSeeks = true;
-        switch (this.#pendingSeeks[0].type) {
+        const currentSeek = this.#pendingSeeks.shift();
+        switch (currentSeek.type) {
           case 'addSubtract':
-            this.audioElement.currentTime += this.#pendingSeeks[0].time;
+            this.audioElement.currentTime += currentSeek.time;
             break;
           case 'newTime':
-            this.audioElement.currentTime = this.#pendingSeeks[0].time;
+            this.audioElement.currentTime = currentSeek.time;
             break;
         }
         
         // Pending seeks are removed after seek confirmation to prevent currentTime from reverting back to previous
         // currentTime due to Safari desktop audio buffering. This was not necessary for Chrome or Firefox.
-        console.log(performance.now());
-        console.time('time');
+        console.time('seeked');
+        //console.time('timeupdate');
         await this.#waitForNextSeek();
-        console.timeEnd('time');
-        this.#pendingSeeks.shift();
       }
     } finally {
       this.#processingSeeks = false;
