@@ -107,12 +107,12 @@ class Player {
     const initializeTimes = () => {
       if (initializeTimesStartTimeTimeout >= performance.now()) {
         if (this.audioElement.duration) {
-          this.#setInitialTimes()
+          this.#setInitialTimes();
         } else {
           requestAnimationFrame(initializeTimes);
         }
       } else {
-        console.error('Time duration failed to initialize.')
+        console.error('Time duration failed to initialize.');
       }
     }
     requestAnimationFrame(initializeTimes);
