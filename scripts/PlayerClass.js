@@ -249,17 +249,25 @@ class Player {
   };
   
   #usePendingSeek = async () => {
+    if (this.#processingSeeks || this.#pendingSeeks.length === 0) return;
+    this.#processingSeeks = true;
+
     try {
       while (this.#pendingSeeks.length > 0) {
-        this.#processingSeeks = true;
         const currentSeek = this.#pendingSeeks.shift();
-        if (!Number.isFinite(currentSeek.time)) continue;
+        const numericTime = currentSeek?.time;
+
+        if (!Number.isFinite(numericTime)) {
+          console.warn(`Skipping invalid seek time: ${numericTime}`);
+          continue;
+        } 
+
         switch (currentSeek.type) {
           case 'addSubtract':
-            this.audioElement.currentTime += currentSeek.time;
+            this.audioElement.currentTime = this.#timeWithinDuration(this.audioElement.currentTime + numericTime);
             break;
           case 'newTime':
-            this.audioElement.currentTime = currentSeek.time;
+            this.audioElement.currentTime = this.#timeWithinDuration(numericTime);
             break;
         }
         
@@ -293,7 +301,7 @@ class Player {
   };
   
   #updateDisplayedTimesAndTimelineWhilePlaying = () => {
-    if (!this.#processingSeeks) this.#usePendingSeek();
+    this.#usePendingSeek();
     if (!this.#pointerDownOnTimeLineInteractionArea) this.#updateDisplayedTimesAndTimeline(this.audioElement.currentTime);
     if (!this.#audioIsStopped()) requestAnimationFrame(() => this.#updateDisplayedTimesAndTimelineWhilePlaying());
   };
