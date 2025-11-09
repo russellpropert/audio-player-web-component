@@ -6,6 +6,7 @@ window.addEventListener('load', () => {
   const playerForViolaConcertoInEMinor1stMovement = new Player('electric-bass-concerto-in-e-minor-1st-movement');
 
   const allPlayers = [playerForTheBeginning, playerForViolaConcertoInEMinor1stMovement];
+  allPlayers[0].isActive = true;
 
   let currentlyPlayingPlayer = null;
 
