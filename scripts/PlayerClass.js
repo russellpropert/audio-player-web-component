@@ -294,7 +294,7 @@ class Player {
   
   #useNewCurrentTimeIfNotNull = () => {
     if (this.#newCurrentTime !== null) {
-      if (typeof this.#newCurrentTime !== 'number' || !Number.isFinite(this.#newCurrentTime)) {
+      if (!Number.isFinite(this.#newCurrentTime)) {
         console.warn(`newCurrentTime was not valid: ${this.#newCurrentTime}`);
         this.#newCurrentTime === null;
         return;
