@@ -259,7 +259,7 @@ class Player {
         const numericTime = currentSeek?.time;
 
         if (!Number.isFinite(numericTime)) {
-          console.warn(`Skipping invalid seek time: ${numericTime}`);
+          console.warn(`Seek time was invalid: ${numericTime}`);
           continue;
         } 
 
