@@ -183,9 +183,12 @@ class Player {
   // Time and Timeline
   #getNewTimeFromTimelinePointerPosition = (event) => {
     const { left, width } = this.#timelineInteractionArea.getBoundingClientRect();
+    if (!width) return 0;
+    
     const timelineCoordinateX = event.clientX - left;
-    const time = this.#timeWithinDuration(timelineCoordinateX * this.#duration / width);
-    return time;
+    const duration = Number.isFinite(this.#duration) ? this.#duration : 0;
+    const time = timelineCoordinateX * duration / width;
+    return this.#timeWithinDuration(time);
   }
   
   #updateDisplayedTimes = (time) => {
