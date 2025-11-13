@@ -184,7 +184,7 @@ class Player {
   #getNewTimeFromTimelinePointerPosition = (event) => {
     const { left, width } = this.#timelineInteractionArea.getBoundingClientRect();
     if (!width) return 0;
-    
+
     const timelineCoordinateX = event.clientX - left;
     const duration = Number.isFinite(this.#duration) ? this.#duration : 0;
     const time = timelineCoordinateX * duration / width;
@@ -294,7 +294,15 @@ class Player {
   
   #useNewCurrentTimeIfNotNull = () => {
     if (this.#newCurrentTime !== null) {
-      this.audioElement.currentTime = this.#newCurrentTime
+      if (typeof this.#newCurrentTime !== 'number' || !Number.isFinite(this.#newCurrentTime)) {
+        console.warn(`newCurrentTime was not valid: ${this.#newCurrentTime}`);
+        this.#newCurrentTime === null;
+        return;
+      }
+
+      if (this.audioElement) {
+        this.audioElement.currentTime = this.#timeWithinDuration(this.#newCurrentTime);
+      }
       this.#newCurrentTime = null;
     }
   };
