@@ -213,13 +213,13 @@ class Player {
   };
 
   #timeWithinDuration = (time) => {
-    if (time < 0) {
-      return 0;
-    } else if (time > this.#duration) {
-      return this.#duration;
-    } else {
-      return time;
-    }
+    if (!Number.isFinite(time)) return 0;
+
+    const duration = Number.isFinite(this.#duration) ? this.#duration : 0;
+
+    if (time < 0) return 0;
+    if (time > duration) return duration;
+    return time;
   };
   
   #updateNewCurrentTime = (newTime) => {
