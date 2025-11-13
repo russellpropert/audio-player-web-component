@@ -236,7 +236,7 @@ class Player {
     return new Promise((resolve) => {
       // Timeout if seeked event does not fire.
       const timeout = setTimeout(() => {
-        this.audioElement.removeEventListener('seeked', onSeeked, { once: true });
+        this.audioElement.removeEventListener('seeked', onSeeked);
         resolve();
       }, 300);
 
