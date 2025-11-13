@@ -208,7 +208,7 @@ class Player {
   #updateDisplayedTimesAndTimeline = (time) => {
     this.#updateDisplayedTimes(time);
 
-    const timelinePercent = time / this.#duration * 100;
+    const timelinePercent = Number.isFinite(this.#duration) && this.#duration > 0 ? time / this.#duration * 100 : 0;
     this.#updateTimeline(timelinePercent);
   };
 
