@@ -17,7 +17,8 @@ html, body {
 }
 
 body {
-  height: 100dvh;
+  min-height: 100dvh;
+  padding-block: 3rem 10rem;
   background-color: black;
   display: grid;
   place-content: center;
@@ -137,7 +138,6 @@ body {
 }
 
 
-
 /* Header */
 header hgroup {
   display: block;
@@ -159,181 +159,14 @@ header hgroup p {
 }
 
 
-
 /* Player Section */
 main {
   display: grid;
   grid-template-columns: 1fr;
-  row-gap: 3rem;
+  row-gap: 4rem;
   justify-items: center;
   user-select: none;
 }
-
-main section {
-  display: grid;
-  grid-template-columns: 1fr;
-  justify-items: center;
-  row-gap: 1.5rem;
-}
-
-main section h2 {
-  text-align: center;
-}
-
-main section h2 sup {
-  font-size: .75rem;
-  vertical-align: super;
-  line-height: 0;
-}
-
-
-
-/* Progress Bar */
-main section .progress-bar {
-  --progress-bar-height: 3rem;
-  border-radius: calc(var(--progress-bar-height) / 2);
-  background-color: white;
-  color: black;
-  padding-inline: 1rem;
-  display: flex;
-  align-items: center;
-  column-gap: 1rem;
-  z-index: 1;
-}
-
-
-
-/* Progress Bar Times */
-main section .progress-bar .play-time {
-  display: flex;
-  column-gap: .125rem;
-}
-
-main section .progress-bar .current-and-total-time {
-  flex: 1 0 5rem;
-  justify-content: end;
-}
-
-main section .progress-bar .remaining-time {
-  flex: 1 0 3rem;
-  justify-content: start;
-}
-
-main section .progress-bar .play-time > * {
-  font-size: 1rem;
-  line-height: 1rem;
-}
-
-
-
-/* Timeline */
-main section .progress-bar .timeline {
-  --timeline-height: .5rem;
-  --timeline-radius: calc(var(--timeline-height) / 2);
-  --timeline-radius-negative: calc(-1 * var(--timeline-radius));
-  --timeline-current-time-background-color: black;
-  position: relative;
-  width: 20rem;
-  height: var(--progress-bar-height);
-  display: flex;
-  align-items: center;
-}
-
-main section .progress-bar .timeline .timeline-user-interaction-area {
-  position: absolute;
-  left: 0;
-  top: 0;
-  margin-inline: var(--timeline-radius);
-  width: calc(100% - var(--timeline-height));
-  height: 100%;
-  background-color: transparent;
-  z-index: 2;
-}
-
-main section .progress-bar .timeline .timeline-frame {
-  position: relative;
-  background-color: grey;
-  width: 100%;
-  height: var(--timeline-height);
-  padding-inline: var(--timeline-radius);
-  border-radius: var(--timeline-radius);
-  overflow: hidden;
-}
-
-main section .progress-bar .timeline .timeline-frame .timeline-current-time {
-  position: relative;
-  width: 0;
-  height: var(--timeline-height);
-  background-color: var(--timeline-current-time-background-color);
-}
-
-main section .progress-bar .timeline .timeline-frame .timeline-current-time .timeline-point {
-  position: absolute;
-  width: var(--timeline-height);
-  height: var(--timeline-height);
-  background-color: var(--timeline-current-time-background-color);
-  border-radius: 50%;
-}
-
-main section .progress-bar .timeline .timeline-frame .timeline-current-time .timeline-left-side-filler {
-  left: var(--timeline-radius-negative);
-  top: 0;
-}
-
-main section .progress-bar .timeline .timeline-frame .timeline-current-time .play-head {
-  right: var(--timeline-radius-negative);
-  top: 0;
-}
-
-
-
-/* Playback Controls */
-main section .playback-controls {
-  display: flex;
-  column-gap: 2rem;
-  justify-content: center;
-  align-items: center;
-}
-
-main section button {
-  font-size: 1rem;
-  border: 1px solid white;
-  border-radius: 50%;
-  background-color: rgb(211, 221, 244);
-  display: grid;
-  place-content: center;
-  cursor: pointer;
-}
-
-main section button.play-pause {
-  width: 4rem;
-  height: 4rem;
-}
-
-main section button.play-pause svg.play-icon {
-  display: block;
-  padding-inline-start: .4rem;
-  width: 3rem;
-  height: auto;
-}
-
-main section button.play-pause svg.pause-icon {
-  display: none;
-  width: 3rem;
-  height: auto;
-}
-
-main section button.skip {
-  width: 2.5rem;
-  height: 2.5rem;
-  overflow: hidden;
-}
-
-main section button svg {
-  width: 2rem;
-  height: auto;
-}
-
 
 
 /* Responsive */

@@ -1,11 +1,11 @@
 import { backgroundStart, backgroundStop } from './background.js';
-import Player from './PlayerClass.js';
 
 window.addEventListener('load', () => {
-  const playerForTheBeginning = new Player('the-beginning');
-  const playerForViolaConcertoInEMinor1stMovement = new Player('electric-bass-concerto-in-e-minor-1st-movement');
+  const playerForTheBeginning = document.querySelector('#player-for-the-beginning')
+  const playerForSlapBassSolo = document.querySelector('#player-for-slap-bass-solo')
+  const playerForViolaConcertoInEMinor1stMovement = document.querySelector('#player-for-electric-bass-concerto-in-e-minor-1st-movement');
 
-  const allPlayers = [playerForTheBeginning, playerForViolaConcertoInEMinor1stMovement];
+  const allPlayers = [playerForTheBeginning, playerForSlapBassSolo, playerForViolaConcertoInEMinor1stMovement];
   allPlayers[0].isActive = true;
 
   let currentlyPlayingPlayer = null;
