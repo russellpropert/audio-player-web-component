@@ -20,12 +20,14 @@ window.addEventListener('load', () => {
 
   allPlayers.forEach((player) => {
     player.audioElement.addEventListener('play', () => {
+      player.flipPlayPauseButtonToPlay();
       currentlyPlayingPlayer ? pauseAllOtherAudioPlayers(player) : backgroundStart();
       setActivePlayer(player);
       currentlyPlayingPlayer = player;
     });
 
     player.audioElement.addEventListener('pause', () => {
+      player.flipPlayPauseButtonToPause();
       if (player === currentlyPlayingPlayer) {
         currentlyPlayingPlayer = null;
         backgroundStop();

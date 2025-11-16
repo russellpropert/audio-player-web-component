@@ -343,7 +343,7 @@ class AudioPlayer extends HTMLElement {
 
 
     // Control Buttons
-    this.#playPauseButton.addEventListener('click', () => {
+    this.#playPauseButton.addEventListener('click', (event) => {
       this.#playPauseToggle();
       try {
         if (event && event.pointerType && event.pointerType !== 'keyboard') this.#playPauseButton.blur();
@@ -353,7 +353,7 @@ class AudioPlayer extends HTMLElement {
     });
 
 
-    this.#skipBackButton.addEventListener('click', () => {
+    this.#skipBackButton.addEventListener('click', (event) => {
       this.#addSubtractTime(-10);
       try {
         if (event && event.pointerType && event.pointerType !== 'keyboard') this.#skipBackButton.blur();
@@ -363,7 +363,7 @@ class AudioPlayer extends HTMLElement {
     });
 
 
-    this.#skipForwardButton.addEventListener('click', () => {
+    this.#skipForwardButton.addEventListener('click', (event) => {
       this.#addSubtractTime(10);
       try {
         if (event && event.pointerType && event.pointerType !== 'keyboard') this.#skipForwardButton.blur();
@@ -432,38 +432,43 @@ class AudioPlayer extends HTMLElement {
 
 
   // Play and Pause
-  #play = (toggleButtonIcon = true) => {
+  flipPlayPauseButtonToPlay = () => {
+    if (this.#playPauseButton.classList.contains('paused')) {
+      this.#playPauseButton.classList.remove('paused');
+      this.#playIcon.style.display = 'none';
+      this.#pauseIcon.style.display = 'block';
+    }
+  };
+
+  #play = () => {
     this.audioElement.play()
       .then(() => {
-        if (toggleButtonIcon) {
-          this.#playPauseButton.classList.remove('paused');
-          this.#playIcon.style.display = 'none';
-          this.#pauseIcon.style.display = 'block';
-        }
         requestAnimationFrame(() => this.#updateDisplayedTimesAndTimelineWhilePlaying());
       })
       .catch(error => {
         console.error(error);
-        return
       });
   };
 
-  pause = (toggleButtonIcon = true) => {
-    if (toggleButtonIcon) {
+  flipPlayPauseButtonToPause = () => {
+    if (!this.#playPauseButton.classList.contains('paused')) {
       this.#playPauseButton.classList.add('paused');    
       this.#playIcon.style.display = 'block';
       this.#pauseIcon.style.display = 'none';
     }
+  }
+
+  pause = () => {
     if (!this.audioElement.ended) this.audioElement.pause();
   };
 
-  #playPauseToggle = (toggleButtonIcon) => {
+  #playPauseToggle = () => {
     this.#useNewCurrentTimeIfNotNull();
     
     if (this.#playPauseButton.classList.contains('paused')) {
-      this.#play(toggleButtonIcon);
+      this.#play();
     } else {
-      this.pause(toggleButtonIcon);
+      this.pause();
     }
   };
 
