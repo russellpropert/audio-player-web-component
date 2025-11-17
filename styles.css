@@ -170,8 +170,8 @@ main {
 
 
 /* Responsive */
-@media screen and (max-width: 40rem) {
+@media screen and (max-width: 640px) {
   :root {
-    font-size: calc(100dvw / 40rem * 16px);
+    font-size: clamp(1px, 2.5vw, 16px);
   }
 }
