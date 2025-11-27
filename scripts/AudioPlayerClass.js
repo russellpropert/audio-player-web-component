@@ -403,11 +403,11 @@ class AudioPlayer extends HTMLElement {
   // Lifecycle Callbacks
   connectedCallback() {
     this.#updateFromAttributes();
-  }
+  };
 
   attributeChangedCallback() {
     this.#updateFromAttributes();
-  }
+  };
 
   #updateFromAttributes() {
     if (this.hasAttribute('title')) {
@@ -418,7 +418,7 @@ class AudioPlayer extends HTMLElement {
     if (this.hasAttribute('src')) {
       this.audioElement.src = this.getAttribute('src');
     }
-  }
+  };
 
 
 
