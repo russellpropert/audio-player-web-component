@@ -1,3 +1,4 @@
+import './AudioPlayerClass.js';
 import { backgroundStart, backgroundStop } from './background.js';
 
 window.addEventListener('load', () => {
