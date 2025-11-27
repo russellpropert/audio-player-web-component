@@ -219,7 +219,7 @@ class AudioPlayer extends HTMLElement {
         <h2 id="title"></h2>
 
         <!-- Audio for The Beginning -->
-        <audio id="audio-track" type="'audio/mpeg">
+        <audio id="audio-track" preload="metadata" type="'audio/mpeg">
           <p id="audioErrorMessage">Your browser does not support this audio format.  <a href="./audio/the_beginning.mp3">Link to "The Beginning".</a></p>
         </audio>
 
@@ -392,20 +392,11 @@ class AudioPlayer extends HTMLElement {
     
     // Audio
     this.audioElement.addEventListener('ended', () => this.pause());
+
+    this.audioElement.addEventListener('loadedmetadata', () => {
+      this.#setInitialTimes();
+    }, { once: true });
     
-    const initializeTimesStartTimeTimeout = performance.now() + 5000;
-    const initializeTimes = () => {
-      if (initializeTimesStartTimeTimeout >= performance.now()) {
-        if (this.audioElement.duration) {
-          this.#setInitialTimes();
-        } else {
-          requestAnimationFrame(initializeTimes);
-        }
-      } else {
-        console.error('Time duration failed to initialize.');
-      }
-    }
-    requestAnimationFrame(initializeTimes);
   }
   
 
