@@ -1,5 +1,7 @@
 # Audio Player Web Component
 
+**Live Demo:** https://audio-player-web-component.vercel.app
+
 This project features a custom `<audio-player>` element built with a JavaScript class, the Shadow DOM, and no dependencies. The page uses the element to showcase three of my own compositions.
 
 ![Screenshot of the Audio Player Web Component page showing three tracks with progress bars and playback controls.](https://d239iudnqz2nm2.cloudfront.net/github/audio-player-web-component/readme/audio-player-web-component-screenshot.png)
