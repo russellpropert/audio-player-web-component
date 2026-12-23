@@ -113,3 +113,9 @@ Note that the play/pause icon is switched by the page script, not by the compone
 │   └── script.js                # Connects the players, background, and loading screen.
 └── styles.css                   # CSS styles for the page layout and background.
 ```
+
+## License
+
+The code is licensed under the [MIT License](LICENSE).
+
+The music in the [`audio`](audio) folder is licensed separately under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). You may share it unchanged for noncommercial purposes with credit to Russell Edward Propert. See [`audio/LICENSE`](audio/LICENSE) for details.
